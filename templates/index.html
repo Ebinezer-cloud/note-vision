@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoteVision AI — Smart Notes Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">N<span>✦</span></div><div><b>NoteVision</b><small>AI NOTES STUDIO</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" data-view="studio"><span>▣</span> OCR Studio</button>
+  <button class="nav" data-view="library"><span>▤</span> My Notes <em id="noteCount">0</em></button>
+  <div class="side-bottom"><div class="status-dot"></div><div><b>Local workspace</b><small>Your notes stay on this PC</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">SMART DOCUMENT INTELLIGENCE</div><h1 id="pageTitle">OCR Studio</h1></div><div class="top-actions"><span class="secure">● LOCAL & PRIVATE</span><div class="avatar">NV</div></div></header>
+<section id="studioView">
+  <div class="welcome"><div><div class="pill">✦ AI-POWERED NOTE DIGITIZATION</div><h2>Turn handwritten pages<br><span>into knowledge.</span></h2><p>Scan, recognize, edit and organize your notes in one intelligent workspace.</p></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="paper"><div class="paper-line l1"></div><div class="paper-line l2"></div><div class="paper-line l3"></div><div class="paper-line l4"></div><div class="paper-line l5"></div><div class="scan"></div></div><div class="spark">✦</div></div></div>
+  <div class="section-head"><div><h3>New scan</h3><p>Upload a page or document to extract its text.</p></div><div class="format-tag">IMAGE / PDF · MAX 20 MB</div></div>
+  <div class="upload-card" id="dropZone"><input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,.webp,.pdf" hidden>
+    <div class="upload-icon">⇧</div><h3>Drop your notes here</h3><p>or <button class="text-btn" id="browseBtn">browse files</button> from your computer</p><small>PNG, JPG, TIFF, WEBP or PDF</small>
+    <div class="upload-controls"><label>OCR LANGUAGE <select id="language"><option value="eng+tam">English + Tamil</option><option value="eng">English</option><option value="tam">Tamil</option></select></label><button class="primary" id="scanBtn" disabled>✧ Start recognition</button></div>
+    <div id="fileName" class="file-name"></div>
+  </div>
+  <div class="workspace-grid">
+    <section class="panel editor-panel"><div class="panel-head"><div><h3>Extracted text</h3><small id="extractMeta">Your recognized text will appear here</small></div><span class="live-tag">● EDITABLE</span></div>
+      <input class="title-input" id="noteTitle" placeholder="Untitled note">
+      <textarea id="resultText" placeholder="Your extracted text will appear here. You can also type or paste notes manually..."></textarea>
+      <div class="editor-foot"><span id="wordCount">0 words · 0 characters</span><div><button class="secondary" id="copyBtn">Copy text</button><button class="primary small" id="saveBtn">Save note</button></div></div>
+    </section>
+    <section class="panel ai-panel"><div class="panel-head"><div><div class="ai-icon">✧</div><h3>AI study assistant</h3><small>Turn your notes into revision material</small></div><span class="beta">SMART TOOLS</span></div>
+      <div class="ai-action"><div><b>Quick summary</b><small>Extract the key ideas from your notes</small></div><button id="summaryBtn" class="icon-btn">↗</button></div>
+      <div id="summaryResult" class="ai-result">Your summary will appear here.</div>
+      <div class="ai-action"><div><b>Practice questions</b><small>Generate revision prompts from your notes</small></div><button id="questionsBtn" class="icon-btn">↗</button></div>
+      <div id="questionsResult" class="ai-result">Your questions will appear here.</div>
+      <div class="ai-note">ⓘ AI study tools run locally using text analysis. Review generated material before studying.</div>
+    </section>
+  </div>
+  <section class="panel export-panel"><div><h3>Export your notes</h3><small>Download your editable text in your preferred format.</small></div><div class="export-actions"><button data-export="txt">TXT ↓</button><button data-export="docx">DOCX ↓</button><button data-export="pdf">PDF ↓</button></div></section>
+</section>
+<section id="libraryView" hidden><div class="section-head"><div><h3>Your note library</h3><p>Search and reopen saved notes from this device.</p></div><input id="searchNotes" class="search" placeholder="⌕  Search notes..."></div><div id="notesGrid" class="notes-grid"></div></section>
+<footer>NOTEVISION AI <span>·</span> BUILT FOR BETTER LEARNING <span class="footer-right">PROCESSING HAPPENS ON YOUR DEVICE</span></footer>
+</main></div>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
